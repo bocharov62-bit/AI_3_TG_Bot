@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telegram-ai-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Логи сохраняем на хосте для доступа вне контейнера
+      - ./bot_log.txt:/app/bot_log.txt
+      - ./logs:/app/logs
+      # Сертификат (если используется)
+      - ./russian_trusted_root_ca.cer:/app/russian_trusted_root_ca.cer:ro
+    # Если Ollama на хосте, используем host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Лимиты ресурсов (опционально, раскомментируйте при необходимости)
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1.0'
+    #       memory: 512M
+    #     reservations:
+    #       cpus: '0.5'
+    #       memory: 256M
+    # Healthcheck (опционально)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Зависимости (раскомментируйте, если используете Ollama в Docker)
+    # depends_on:
+    #   - ollama
+
+  # Опционально: Ollama в Docker (если хотите запускать Ollama в контейнере)
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: ollama
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   ports:
+  #     - "11434:11434"
+  #   # Для GPU поддержки (если нужно)
+  #   # deploy:
+  #   #   resources:
+  #   #     reservations:
+  #   #       devices:
+  #   #         - driver: nvidia
+  #   #           count: 1
+  #   #           capabilities: [gpu]
+
+# volumes:
+#   ollama_data:
+

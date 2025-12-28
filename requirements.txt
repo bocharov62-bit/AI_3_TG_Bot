@@ -1,0 +1,11 @@
+# Основные зависимости
+python-telegram-bot>=20.0
+python-dotenv>=1.0.0
+httpx>=0.28.0
+
+# AI сервисы
+gigachat>=0.1.0
+yandex-cloud-ml-sdk>=0.1.0
+
+# Примечание: Используйте Python 3.11 или 3.12
+# Python 3.14+ несовместим с Pydantic V1 (используется в gigachat)

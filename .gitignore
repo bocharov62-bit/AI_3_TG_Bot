@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Виртуальное окружение
+venv/
+env/
+ENV/
+.venv
+
+# Переменные окружения
+.env
+.env.local
+.env.*.local
+# Но .env.example можно коммитить (шаблон)
+!.env.example
+
+# Логи
+*.log
+bot_log.txt
+logs/
+*.log.*
+
+# Резервные копии
+*.backup
+*.backup.py
+*.backup.txt
+backup/
+backup_*/
+*_backup.*
+*_backup_*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+.dockerignore
+
+# Медиа файлы
+*.mp3
+*.mp4
+*.avi
+*.mov
+ScreenRecorder*.mp*
+
+# Документация (старые версии)
+Описание.docx
+
+# Временные файлы
+output.txt
+temp/
+tmp/
+*.tmp
+
+# Документация (опционально, если не хотите коммитить)
+# *.docx
+# *.pdf
+
+# Сертификаты (рекомендуется не коммитить, но если это публичный сертификат - можно)
+# *.cer
+# *.pem
+# *.key
+# Раскомментируйте следующую строку, если не хотите коммитить сертификаты
+# russian_trusted_root_ca.cer
