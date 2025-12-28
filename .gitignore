@@ -36,6 +36,11 @@ backup/
 backup_*/
 *_backup.*
 *_backup_*
+# Папки с датами (backup folders)
+*_бекап/
+*_backup/
+[0-9]*_[0-9]*_бекап/
+[0-9]*_[0-9]*_backup/
 
 # IDE
 .vscode/
